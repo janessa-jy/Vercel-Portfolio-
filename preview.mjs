@@ -1,12 +1,13 @@
 import { createServer } from 'http'
-import { readFileSync, existsSync, statSync } from 'fs'
-import { join, extname } from 'path'
+import { readFileSync, existsSync, statSync, realpathSync } from 'fs'
+import { join, extname, resolve, sep } from 'path'
 import { fileURLToPath } from 'url'
 import { dirname } from 'path'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const PORT = 4173
 const DIST = join(__dirname, 'dist')
+const DIST_REAL = realpathSync(DIST)
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -25,14 +26,20 @@ const MIME = {
 
 const server = createServer((req, res) => {
   let urlPath = req.url ?? '/'
-  // Strip query string
-  urlPath = urlPath.split('?')[0]
+  // Strip query string and decode percent-encoding
+  urlPath = decodeURIComponent(urlPath.split('?')[0])
 
-  let filePath = join(DIST, urlPath)
+  let filePath = resolve(DIST_REAL, '.' + urlPath)
+
+  // Reject any path that escapes the dist directory
+  if (filePath !== DIST_REAL && !filePath.startsWith(DIST_REAL + sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain' })
+    return res.end('Forbidden')
+  }
 
   // SPA fallback
   if (!existsSync(filePath) || statSync(filePath).isDirectory()) {
-    filePath = join(DIST, 'index.html')
+    filePath = join(DIST_REAL, 'index.html')
   }
 
   const ext = extname(filePath).toLowerCase()
@@ -54,6 +61,6 @@ const server = createServer((req, res) => {
   }
 })
 
-server.listen(PORT, () => {
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`Preview server running at http://localhost:${PORT}`)
 })
