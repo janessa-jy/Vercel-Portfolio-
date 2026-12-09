@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #050510;
+    color: #E8E8F8;
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D0B2A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #7C3AED;
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 180, 240, 0.35), 0 0 60px rgba(0, 180, 240, 0.1);
+  }
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.35), 0 0 60px rgba(124, 58, 237, 0.1);
+  }
+  .card-surface {
+    background: linear-gradient(135deg, rgba(26,21,53,0.9) 0%, rgba(13,11,42,0.95) 100%);
+    border: 1px solid rgba(100, 149, 237, 0.15);
+    border-radius: 12px;
+  }
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #00B4F0 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-magenta {
+    background: linear-gradient(135deg, #EC4899 0%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
